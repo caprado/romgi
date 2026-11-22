@@ -1,13 +1,13 @@
 {
-  "version": "20261108",
-  "generated_at": "2026-11-08T05:40:24Z",
+  "version": "20261122",
+  "generated_at": "2026-11-22T06:14:47Z",
   "schema_version": 4,
   "min_app_version": "1.2.0",
-  "size": 55303985,
-  "uncompressed_size": 344547328,
-  "entries": 240755,
-  "links": 399392,
+  "size": 54564842,
+  "uncompressed_size": 338440192,
+  "entries": 240754,
+  "links": 399412,
   "platforms": 50,
   "sources": 4,
-  "retroachievements": 9835
+  "retroachievements": 9875
 }
