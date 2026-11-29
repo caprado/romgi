@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/models.dart';
@@ -94,7 +92,7 @@ class LibraryNotifier extends StateNotifier<LibraryState> {
       final path = item.filePath;
       if (path != null) {
         try {
-          if (await File(path).exists()) {
+          if (await _storage.fileExists(path)) {
             verified.add(path);
           }
         } catch (e) {
@@ -141,7 +139,7 @@ class LibraryNotifier extends StateNotifier<LibraryState> {
 
     for (final item in state.items) {
       if (item.filePath != null) {
-        if (await File(item.filePath!).exists()) {
+        if (await _storage.fileExists(item.filePath!)) {
           verified.add(item.filePath!);
         } else {
           // File is missing - mark for potential cleanup

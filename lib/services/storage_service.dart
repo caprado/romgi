@@ -159,6 +159,12 @@ class StorageService {
 
   Future<bool> deleteFile(String filePath) async {
     try {
+      final dir = Directory(filePath);
+      if (await dir.exists()) {
+        await dir.delete(recursive: true);
+        return true;
+      }
+
       final file = File(filePath);
       if (await file.exists()) {
         await file.delete();
@@ -177,7 +183,9 @@ class StorageService {
   }
 
   Future<bool> fileExists(String path) async {
-    return File(path).exists();
+    final type = await FileSystemEntity.type(path);
+    return type == FileSystemEntityType.file ||
+        type == FileSystemEntityType.directory;
   }
 
   Future<int> getFileSize(String path) async {
