@@ -375,8 +375,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       return;
     }
 
-    final file = File(item.filePath!);
-    if (!await file.exists()) {
+    final type = await FileSystemEntity.type(item.filePath!);
+    if (type == FileSystemEntityType.notFound) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -418,6 +418,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               onPressed: () => Navigator.pop(dialogContext),
               child: const Text('Close'),
             ),
+            if (type == FileSystemEntityType.file)
             FilledButton.icon(
               onPressed: () async {
                 Navigator.pop(dialogContext);
