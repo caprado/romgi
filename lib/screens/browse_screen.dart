@@ -86,6 +86,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
         final message = ErrorUtils.getUserFriendlyMessage(error);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
+            persist: false,
             content: Text(message),
             action: SnackBarAction(
               label: 'Retry',

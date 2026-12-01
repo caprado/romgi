@@ -126,6 +126,7 @@ class _MainNavigationState extends ConsumerState<MainNavigation> {
     if (updateState.status == UpdateStatus.available && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
+          persist: false,
           content: Text(
             'Update available: v${updateState.availableUpdate?.version}',
           ),

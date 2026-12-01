@@ -541,6 +541,7 @@ class _DiscGroupSection extends ConsumerWidget {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        persist: false,
         content: Text(message),
         duration: const Duration(seconds: 5),
         action: result.added > 0
@@ -1087,6 +1088,7 @@ class _DownloadLinkCard extends ConsumerWidget {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
+          persist: false,
           content: Text('"${entry.title}" is $statusMsg'),
           duration: const Duration(seconds: 5),
           action: SnackBarAction(
@@ -1101,6 +1103,7 @@ class _DownloadLinkCard extends ConsumerWidget {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
+          persist: false,
           content: Text('Added "${entry.title}" to download queue'),
           duration: const Duration(seconds: 5),
           action: SnackBarAction(

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/models.dart';
 import '../services/rom_database_service.dart';
@@ -49,7 +50,18 @@ class SearchState {
 class SearchNotifier extends StateNotifier<SearchState> {
   final RomDatabaseService _db;
 
-  SearchNotifier(this._db) : super(const SearchState());
+  static const _raOnlyKey = 'search_ra_only';
+
+  SearchNotifier(this._db) : super(const SearchState()) {
+    _loadRaOnly();
+  }
+
+  Future<void> _loadRaOnly() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted && (prefs.getBool(_raOnlyKey) ?? false)) {
+      state = state.copyWith(retroAchievementsOnly: true);
+    }
+  }
 
   Future<void> search({String? query}) async {
     state = state.copyWith(
@@ -121,18 +133,20 @@ class SearchNotifier extends StateNotifier<SearchState> {
 
   void setRetroAchievementsOnly(bool value) {
     state = state.copyWith(retroAchievementsOnly: value);
+    SharedPreferences.getInstance().then((p) => p.setBool(_raOnlyKey, value));
   }
 
   void clearFilters() {
-    state = state.copyWith(
-      selectedPlatforms: [],
-      selectedRegions: [],
-      retroAchievementsOnly: false,
-    );
+    state = state.copyWith(selectedPlatforms: [], selectedRegions: []);
+    setRetroAchievementsOnly(false);
   }
 
   void reset() {
-    state = const SearchState();
+    state = SearchState(
+      selectedPlatforms: state.selectedPlatforms,
+      selectedRegions: state.selectedRegions,
+      retroAchievementsOnly: state.retroAchievementsOnly,
+    );
   }
 }
 
