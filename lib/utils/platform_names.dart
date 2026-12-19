@@ -98,6 +98,7 @@ class PlatformNames {
     'amiga': 'Amiga',
     'fmt': 'FM Towns',
     'pip': 'Pippin',
+    'apple2': 'Apple II',
     'c64': 'Commodore 64',
     'dos': 'DOS',
     'pc': 'PC',
